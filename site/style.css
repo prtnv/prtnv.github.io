@@ -1,0 +1,184 @@
+@font-face {
+  font-family: "Jersey 10";
+  src: url("/fonts/Jersey10-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #cbd9a3;
+  --panel: #f1f6df;
+  --mid: #8fae5a;
+  --accent: #2f5a2e;
+  --ink: #16261a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1a12;
+    --panel: #1b2d1f;
+    --mid: #5f8445;
+    --accent: #b4d676;
+    --ink: #e3eccb;
+  }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 48px 20px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.65 ui-monospace, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+/* Stepped pixel border: four shadows leave the corners empty */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px;
+  background: var(--panel);
+  box-shadow: 0 -6px var(--ink), 0 6px var(--ink), -6px 0 var(--ink), 6px 0 var(--ink);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+h1, h2, h3, .role, .button {
+  font-family: "Jersey 10", ui-monospace, monospace;
+  font-weight: 400;
+}
+
+h1, h2 { text-wrap: balance; }
+h1 { margin: 0; font-size: 3.5rem; line-height: 1; }
+main > h1 + p { margin-top: 20px; }
+.home { margin: 28px 4px 4px; }
+h2 { margin: 0 0 20px; font-size: 2.25rem; line-height: 1.1; }
+h3 { margin: 28px 0 12px; font-size: 1.625rem; line-height: 1.1; color: var(--accent); }
+h2 + h3 { margin-top: 0; }
+.role { margin: 4px 0 0; font-size: 1.75rem; line-height: 1.1; color: var(--accent); }
+p { margin: 0 0 16px; text-wrap: pretty; }
+
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+
+nav { display: flex; flex-wrap: wrap; gap: 24px; margin: 28px 4px 32px; }
+
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 1.375rem;
+  line-height: 1.1;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--panel);
+  box-shadow: 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink);
+}
+.button.secondary { background: var(--panel); color: var(--accent); }
+.button:active { transform: translateY(4px); }
+
+/* Only for real pointers: on touch screens hover sticks after a tap */
+@media (hover: hover) {
+  a:hover { background: var(--accent); color: var(--panel); }
+  .button:hover, .button.secondary:hover { background: var(--ink); color: var(--panel); }
+}
+
+section {
+  margin-top: 40px;
+  padding-top: 42px;
+  background: repeating-linear-gradient(90deg, var(--mid) 0 6px, transparent 6px 12px) 0 0 / 100% 6px no-repeat;
+  background-size: round(down, 100%, 12px) 6px; /* whole pixels only */
+}
+section p:last-child { margin: 24px 0 0; }
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 10px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.projects.single { grid-template-columns: 1fr; }
+.projects li { display: flex; align-items: baseline; gap: 10px; }
+.projects li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--mid); }
+
+/* Each shadow is one pixel of the drawing; the extra half pixel hides gaps when zoomed */
+.cup { position: relative; flex: none; width: 84px; height: 90px; }
+.cup::before, .cup::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 6.5px;
+  height: 6.5px;
+}
+.cup::before {
+  box-shadow:
+    12px 36px var(--ink), 18px 36px var(--ink), 24px 36px var(--ink), 30px 36px var(--ink), 36px 36px var(--ink), 42px 36px var(--ink), 48px 36px var(--ink), 54px 36px var(--ink), 60px 36px var(--ink), 66px 36px var(--ink),
+    6px 42px var(--ink), 12px 42px var(--accent), 18px 42px var(--accent), 24px 42px var(--accent), 30px 42px var(--accent), 36px 42px var(--accent), 42px 42px var(--accent), 48px 42px var(--accent), 54px 42px var(--accent), 60px 42px var(--accent), 66px 42px var(--accent), 72px 42px var(--ink),
+    6px 48px var(--ink), 12px 48px var(--panel), 18px 48px var(--accent), 24px 48px var(--accent), 30px 48px var(--accent), 36px 48px var(--accent), 42px 48px var(--accent), 48px 48px var(--accent), 54px 48px var(--accent), 60px 48px var(--accent), 66px 48px var(--panel), 72px 48px var(--ink), 78px 48px var(--ink), 84px 48px var(--ink),
+    6px 54px var(--ink), 12px 54px var(--panel), 18px 54px var(--panel), 24px 54px var(--panel), 30px 54px var(--panel), 36px 54px var(--panel), 42px 54px var(--panel), 48px 54px var(--panel), 54px 54px var(--panel), 60px 54px var(--panel), 66px 54px var(--panel), 72px 54px var(--ink), 84px 54px var(--ink),
+    6px 60px var(--ink), 12px 60px var(--panel), 18px 60px var(--panel), 24px 60px var(--panel), 30px 60px var(--panel), 36px 60px var(--panel), 42px 60px var(--panel), 48px 60px var(--panel), 54px 60px var(--panel), 60px 60px var(--panel), 66px 60px var(--panel), 72px 60px var(--ink), 84px 60px var(--ink),
+    6px 66px var(--ink), 12px 66px var(--panel), 18px 66px var(--panel), 24px 66px var(--panel), 30px 66px var(--panel), 36px 66px var(--panel), 42px 66px var(--panel), 48px 66px var(--panel), 54px 66px var(--panel), 60px 66px var(--panel), 66px 66px var(--panel), 72px 66px var(--ink), 78px 66px var(--ink), 84px 66px var(--ink),
+    6px 72px var(--ink), 12px 72px var(--panel), 18px 72px var(--panel), 24px 72px var(--panel), 30px 72px var(--panel), 36px 72px var(--panel), 42px 72px var(--panel), 48px 72px var(--panel), 54px 72px var(--panel), 60px 72px var(--panel), 66px 72px var(--panel), 72px 72px var(--ink),
+    12px 78px var(--ink), 18px 78px var(--panel), 24px 78px var(--panel), 30px 78px var(--panel), 36px 78px var(--panel), 42px 78px var(--panel), 48px 78px var(--panel), 54px 78px var(--panel), 60px 78px var(--panel), 66px 78px var(--ink),
+    18px 84px var(--ink), 24px 84px var(--ink), 30px 84px var(--ink), 36px 84px var(--ink), 42px 84px var(--ink), 48px 84px var(--ink), 54px 84px var(--ink), 60px 84px var(--ink),
+    6px 90px var(--ink), 12px 90px var(--ink), 18px 90px var(--ink), 24px 90px var(--ink), 30px 90px var(--ink), 36px 90px var(--ink), 42px 90px var(--ink), 48px 90px var(--ink), 54px 90px var(--ink), 60px 90px var(--ink), 66px 90px var(--ink), 72px 90px var(--ink);
+}
+.cup::after {
+  box-shadow:
+    30px 6px var(--mid), 54px 6px var(--mid),
+    24px 12px var(--mid), 48px 12px var(--mid),
+    30px 18px var(--mid), 54px 18px var(--mid),
+    24px 24px var(--mid), 48px 24px var(--mid);
+  animation: steam 1.6s steps(1) infinite;
+}
+@keyframes steam {
+  50% {
+    box-shadow:
+    24px 6px var(--mid), 48px 6px var(--mid),
+    30px 12px var(--mid), 54px 12px var(--mid),
+    24px 18px var(--mid), 48px 18px var(--mid),
+    30px 24px var(--mid), 54px 24px var(--mid);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cup::after { animation: none; }
+}
+
+/* High contrast modes drop shadows, so use real borders there */
+@media (forced-colors: active) {
+  main, .button { border: 2px solid; }
+  .projects li::before { background: CanvasText; forced-color-adjust: none; }
+  .cup { display: none; }
+}
+
+@media (pointer: coarse) {
+  .projects { gap: 4px 24px; }
+  .projects a { padding: 8px 0; }
+}
+
+@media (max-width: 560px) {
+  body { padding: 22px 16px; font-size: 0.9375rem; }
+  main { padding: 28px 20px; }
+  header { gap: 16px; margin-bottom: 24px; }
+  hgroup { min-width: 0; }
+  h1 { font-size: clamp(1.85rem, 9.2vw, 3rem); }
+  .role { font-size: 1.375rem; }
+  nav { gap: 16px; margin: 24px 4px 28px; }
+  nav .button { flex: 1 1 auto; text-align: center; }
+}
+
+@media (max-width: 420px) {
+  .cup { width: 63px; height: 68px; }
+  .cup::before, .cup::after { transform: scale(0.75); transform-origin: 6px 6px; }
+}

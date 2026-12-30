@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prtnv.github.io/sitemap.xml

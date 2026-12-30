@@ -1,0 +1,15 @@
+{
+  "names": {
+    "quarkusio/quarkus": "Quarkus",
+    "mapstruct/mapstruct": "MapStruct",
+    "apache/camel": "Apache Camel",
+    "zalando/logbook": "Logbook",
+    "spring-projects/spring-integration": "Spring Integration",
+    "instancio/instancio": "Instancio",
+    "pgjdbc/r2dbc-postgresql": "R2DBC PostgreSQL",
+    "allure-framework/allure-java": "Allure",
+    "wiremock/wiremock-spring-boot": "WireMock Spring Boot",
+    "albfernandez/javadbf": "JavaDBF",
+    "ciscoo/cxf-codegen-gradle": "CXF Gradle plugin"
+  }
+}
