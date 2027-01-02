@@ -34,6 +34,12 @@ class ProjectsTest(unittest.TestCase):
         self.assertEqual(f"https://github.com/a/small/{query}", small["url"])
         self.assertEqual(f"https://github.com/b/big/{query}", big["url"])
 
+    def test_applied_project_is_listed_with_closed_pulls(self):
+        projects = up.build_projects({("a/small", 1)}, {"applied": ["b/big"]}, fake_repo)
+        self.assertEqual(["big", "small"], [p["name"] for p in projects])
+        self.assertIn("is%3Aclosed", projects[0]["url"])
+        self.assertIn("is%3Amerged", projects[1]["url"])
+
 
 class FetchTest(unittest.TestCase):
     def test_reads_all_pages(self):

@@ -10,6 +10,8 @@
     "allure-framework/allure-java": "Allure",
     "wiremock/wiremock-spring-boot": "WireMock Spring Boot",
     "albfernandez/javadbf": "JavaDBF",
-    "ciscoo/cxf-codegen-gradle": "CXF Gradle plugin"
-  }
+    "ciscoo/cxf-codegen-gradle": "CXF Gradle plugin",
+    "vladmihalcea/hypersistence-utils": "Hypersistence Utils"
+  },
+  "applied": ["vladmihalcea/hypersistence-utils"]
 }

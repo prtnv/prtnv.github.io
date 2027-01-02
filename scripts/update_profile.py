@@ -66,9 +66,12 @@ def fetch_merged(get=api_get):
 def build_projects(pulls, config, get=api_get):
     """Return the repositories of the pull requests, most starred first."""
     names = config.get("names", {})
-    query = urllib.parse.quote_plus(f"is:pr is:merged author:{USER}")
+    # Accepted without GitHub's merge button, so these pull requests are closed, not merged
+    applied = set(config.get("applied", []))
     projects = []
-    for repo in {repo for repo, _ in pulls}:
+    for repo in {repo for repo, _ in pulls} | applied:
+        state = "closed" if repo in applied else "merged"
+        query = urllib.parse.quote_plus(f"is:pr is:{state} author:{USER}")
         projects.append({
             "name": names.get(repo, repo.split("/")[1]),
             "url": f"https://github.com/{repo}/pulls?q={query}",
